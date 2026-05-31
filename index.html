@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Saúde Digital | Telemedicina e Apps</title>
+    <style>
+        /* --- CSS Básico e Reset --- */
+        :root {
+            --primary-color: #2E7D32; /* Verde Saúde */
+            --secondary-color: #1565C0; /* Azul Confiança */
+            --bg-light: #f4f6f8;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Header --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #1b5e20;
+        }
+
+        /* --- Seção de Tutoriais --- */
+        .section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- Grid de Tutoriais --- */
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* --- SeçãoTelemedicina (Foco do Site) --- */
+        .telemedicine-steps {
+            background: var(--white);
+            padding: 4rem 10%;
+        }
+
+        .step-container {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 2rem;
+        }
+
+        .step-number {
+            background: var(--secondary-color);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Seção QR Code --- */
+        .qr-section {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 3rem 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 2rem 5%;
+        }
+
+        .qr-container {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .qr-container img {
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+
+        .qr-text {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #333;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* --- Responsivo --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .step-container { flex-direction: column; text-align: center; }
+            .step-number { margin: 0 auto 1rem auto; }
+            nav { display: none; } /* Esconder menu em telas muito pequenas para simplificar */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <header>
+        <div class="logo">SaúdeTech</div>
+        <nav>
+            <ul>
+                <li><a href="#apps">Apps</a></li>
+                <li><a href="#teleconsulta">Telemedicina</a></li>
+                <li><a href="#qrcode">QR Code</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Sua Saúde no Centro da Tecnologia</h1>
+        <p>Aprenda a marcar consultas, falar com médicos e organizar seus exames tudo pelo celular, sem sair de casa.</p>
+        <a href="#teleconsulta" class="btn">Aprender a Marcar</a>
+    </section>
+
+    <!-- Introdução aos Apps -->
+    <section id="apps" class="section">
+        <h2 class="section-title">Principais Apps de Saúde</h2>
+        <div class="tutorials-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-img" style="background-color: #e3f2fd;">
+                    <span>Imagem App 1</span>
+                </div>
+                <div class="card-content">
+                    <h3>Simple Saúde</h3>
+                    <p>Ideal para agendamento rápido e lembretes de medicamentos. Veja como criar seu perfil.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-img" style="background-color: #e8f5e9;">
+                    <span>Imagem App 2</span>
+                </div>
+                <div class="card-content">
+                    <h3>Teladoc Brasil</h3>
+                    <p>Focado em telemedicina, permite videochamada com clínicos gerais 24h.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-img" style="background-color: #fff3e0;">
+                    <span>Imagem App 3</span>
+                </div>
+                <div class="card-content">
+                    <h3>Dr. Consulta</h3>
+                    <p>Excelente para encontrar especialistas perto de você e ver avaliações.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorial de Telemedicina (O Foco) -->
+    <section id="teleconsulta" class="telemedicine-steps">
+        <h2 class="section-title">Como Marcar uma Teleconsulta</h2>
+        <p style="text-align: center; margin-bottom: 3rem;">Siga este passo a passo completo no aplicativo do seu plano de saúde ou particular.</p>
+
+        <div class="step-container">
+            <div class="step-number">1</div>
+            <div class="step-info">
+                <h3>Baixe e Cadastre-se</h3>
+                <p>Vá até a <strong>Play Store</strong> (Android) ou <strong>App Store</strong> (iOS) e baixe o aplicativo oficial (ex: Simple Saúde). Abra o app e faça seu cadastro inicial. Você precisará do seu <strong>CPF</strong> e um documento de identidade com foto.</p>
+            </div>
+        </div>
+
+        <div class="step-container">
+            <div class="step-number">2</div>
+            <div class="step-info">
+                <h3>Escolha a Especialidade</h3>
+                <p>No menu inicial, procure o botão "<strong>Agendar Consulta</strong>" ou "<strong>Teleconsulta</strong>". Selecione a área que você precisa (Clínico Geral, Psicologia, Nutrição, etc.).</p>
+            </div>
+        </div>
+
+        <div class="step-container">
+            <div class="step-number">3</div>
+            <div class="step-info">
+                <h3>Selecione o Médico e Horário</h3>
+                <p>Escolha um profissional disponível. O sistema mostrará uma agenda com horários. <strong>Dica importante:</strong> Cheque se o convênio é aceito (particular ou plano de saúde) antes de confirmar.</p>
+            </div>
+        </div>
+
+        <div class="step-container">
+            <div class="step-number">4</div>
+            <div class="step-info">
+                <h3>Prepare-se para a Consulta</h3>
+                <p>No horário marcado, você receberá um link por Push Notification ou e-mail. Entre em um local silencioso, tenha uma boa conexão de internet e seus exames em mãos. A consulta acontece por videochamada!</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="#" class="btn">Ir para Tutorial em Vídeo</a>
+        </div>
+    </section>
+
+    <!-- Seção QR Code Nova -->
+    <section id="qrcode" class="qr-section">
+        <h2>Acesse pelo Celular</h2>
+        <p>Escaneie o QR Code abaixo para abrir este guia no seu smartphone.</p>
+        
+        <div class="qr-container">
+            <!-- IMPORTANTE: Substitua o LINK below pelo seu site quando colocar no ar -->
+            <!-- Se o site for local, o QR Code não funcionará offline, apenas quando hospedado -->
+            <img src=file:///C:/Users/Dell/programa%C3%A7%C3%A3o/index.html#duvidas alt="QR Code para o site">
+            <div class="qr-text">Aponte a câmera do celular</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 SaúdeTech Guide. Todos os direitos reservados.</p>
+        <p>Este site é apenas um guia educacional. Em caso de emergência, ligar para 192 (SAMU).</p>
+    </footer>
+
+</body>
+</html>
